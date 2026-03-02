@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Morning My Love 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    padding:0;
+    font-family:'Poppins', sans-serif;
+    overflow:hidden;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #ffdde1);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    color:white;
+}
+
+@keyframes gradientBG {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.slide {
+    display:none;
+    font-size:28px;
+    animation:fadeIn 1.5s ease;
+    padding:20px;
+}
+
+.active {
+    display:block;
+}
+
+button {
+    margin-top:30px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4e50;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    background:#ff4e50;
+    color:white;
+    transform:scale(1.1);
+}
+
+@keyframes fadeIn {
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Floating Hearts */
+.heart {
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:red;
+    transform:rotate(45deg);
+    animation:float 6s linear infinite;
+}
+
+.heart:before,
+.heart:after {
+    content:"";
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:red;
+    border-radius:50%;
+}
+
+.heart:before { top:-10px; left:0; }
+.heart:after { left:-10px; top:0; }
+
+@keyframes float {
+    0%{bottom:-10%; opacity:1;}
+    100%{bottom:110%; opacity:0;}
+}
+
+/* Confetti */
+.confetti {
+    position:absolute;
+    width:8px;
+    height:8px;
+    background:yellow;
+    animation:confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    0%{transform:translateY(-100px);}
+    100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div id="slides">
+    <div class="slide active">Knock Knock 🚪</div>
+    <div class="slide">Kaun? 😏</div>
+    <div class="slide">Tumhari daily dose of love 😌💖</div>
+    <div class="slide">Good Morning My Queen 👑☀️</div>
+    <div class="slide">Aaj ka din sirf tumhari smile ke naam 🌸</div>
+    <div class="slide">
+        Tum meri life ka sabse beautiful chapter ho 💞<br><br>
+        Aur ek din... har subah tum mere paas hogi 💍✨
+    </div>
+</div>
+
+<button onclick="nextSlide()">Next ➡️</button>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+
+function nextSlide() {
+    slides[currentSlide].classList.remove("active");
+    currentSlide++;
+
+    if(currentSlide < slides.length){
+        slides[currentSlide].classList.add("active");
+    } else {
+        showConfetti();
+        slides[currentSlide-1].classList.add("active");
+    }
+}
+
+/* Floating Hearts */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove();},6000);
+}
+setInterval(createHeart,500);
+
+/* Confetti */
+function showConfetti(){
+    for(let i=0;i<100;i++){
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random()*100+"vw";
+        confetti.style.backgroundColor = 
+        "hsl(" + Math.random()*360 + ",100%,50%)";
+        confetti.style.animationDuration = (Math.random()*2+2)+"s";
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>{confetti.remove();},3000);
+    }
+}
+</script>
+
+</body>
+</html>
